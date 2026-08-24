@@ -112,6 +112,18 @@
     document.querySelector('[data-testid="' + testId + '"]')?.click();
   }
 
+  function syncSizeHooks(config) {
+    if (!config || typeof config.sizeId !== 'string') return;
+    var expectedTestId = 'button-size-' + config.sizeId;
+    var sizeButtons = document.querySelectorAll('[data-testid^="button-size-"]');
+    for (var i = 0; i < sizeButtons.length; i += 1) {
+      if (sizeButtons[i].getAttribute('data-testid') === expectedTestId) {
+        sizeButtons[i].click();
+        return;
+      }
+    }
+  }
+
   function createQuickbar(page) {
     var header = page.querySelector(':scope > header');
     if (!header) return;
@@ -147,6 +159,7 @@
     var file = new File([JSON.stringify(config)], 'saved-template.json', { type: 'application/json' });
     var transfer = new DataTransfer(); transfer.items.add(file); reactInput.files = transfer.files;
     reactInput.dispatchEvent(new Event('change', { bubbles: true }));
+    syncSizeHooks(config);
     setTimeout(function () {
       if (window.__lcApplyConfigExtras) window.__lcApplyConfigExtras(config);
       if (!silent) showEditToast('Шаблон восстановлен');
