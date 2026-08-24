@@ -44,6 +44,15 @@
     return configSavedAt === null || draftSavedAt > configSavedAt;
   }
 
+  function mergeDraftIntoConfig(config, draft) {
+    var mergedConfig = Object.assign({}, config);
+    if (typeof draft.title === 'string') mergedConfig.title = draft.title;
+    if (typeof draft.inventory === 'string') mergedConfig.inventory = draft.inventory;
+    if (typeof draft.serial === 'string') mergedConfig.serialNumber = draft.serial;
+    if (typeof draft.store === 'string') mergedConfig.storeName = draft.store;
+    return mergedConfig;
+  }
+
   function updateStatus(text, saving) {
     var status = document.querySelector('.lc-autosave');
     if (!status) return;
@@ -147,7 +156,10 @@
 
   function restoreFullConfig() {
     var config = readFullConfig();
-    if (!config || isDraftNewer(readDraft(), config) || !loadFullConfig(config, true)) return false;
+    var draft = readDraft();
+    if (!config) return false;
+    if (isDraftNewer(draft, config)) config = mergeDraftIntoConfig(config, draft);
+    if (!loadFullConfig(config, true)) return false;
     updateStatus('Восстанавливаю конфигурацию…', true);
     setTimeout(function () { updateStatus('Последняя конфигурация восстановлена', false); }, 360);
     return true;
