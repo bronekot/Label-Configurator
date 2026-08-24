@@ -2,8 +2,10 @@
   'use strict';
 
   var storageKey = 'label-configurator-draft-v2';
+  var fullConfigStorageKey = 'label-configurator-last-config-v1';
   var initialized = false;
   var saveTimer = null;
+  var fullConfigSaveTimer = null;
   var fields = ['title', 'inventory', 'serial', 'store'];
   var templatesKey = 'label-configurator-templates-v1';
   var fittingPreview = false;
@@ -25,6 +27,10 @@
     try { return JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (error) { return null; }
   }
 
+  function readFullConfig() {
+    try { return JSON.parse(localStorage.getItem(fullConfigStorageKey) || 'null'); } catch (error) { return null; }
+  }
+
   function updateStatus(text, saving) {
     var status = document.querySelector('.lc-autosave');
     if (!status) return;
@@ -44,6 +50,24 @@
     updateStatus('Сохраняю…', true);
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveDraft, 450);
+  }
+
+  function saveFullConfig() {
+    if (!window.__lcBuildConfig) return;
+    try {
+      var config = Object.assign({}, window.__lcBuildConfig(), { savedAt: Date.now() });
+      localStorage.setItem(fullConfigStorageKey, JSON.stringify(config));
+      updateStatus('Конфигурация сохранена', false);
+    } catch (error) {
+      console.warn('Не удалось сохранить полную конфигурацию:', error);
+    }
+  }
+
+  function scheduleFullConfigSave() {
+    if (!window.__lcBuildConfig) return;
+    updateStatus('Сохраняю…', true);
+    clearTimeout(fullConfigSaveTimer);
+    fullConfigSaveTimer = setTimeout(saveFullConfig, 450);
   }
 
   function restoreDraft() {
@@ -95,16 +119,25 @@
     localStorage.setItem(templatesKey, JSON.stringify(templates));
   }
 
-  function loadFullConfig(config) {
+  function loadFullConfig(config, silent) {
     var reactInput = document.querySelector('[data-testid="input-load-config"]');
-    if (!reactInput) { showEditToast('Не удалось найти загрузку макета'); return; }
+    if (!reactInput) { if (!silent) showEditToast('Не удалось найти загрузку макета'); return false; }
     var file = new File([JSON.stringify(config)], 'saved-template.json', { type: 'application/json' });
     var transfer = new DataTransfer(); transfer.items.add(file); reactInput.files = transfer.files;
     reactInput.dispatchEvent(new Event('change', { bubbles: true }));
     setTimeout(function () {
       if (window.__lcApplyConfigExtras) window.__lcApplyConfigExtras(config);
-      showEditToast('Шаблон восстановлен');
+      if (!silent) showEditToast('Шаблон восстановлен');
     }, 220);
+    return true;
+  }
+
+  function restoreFullConfig() {
+    var config = readFullConfig();
+    if (!config || !loadFullConfig(config, true)) return false;
+    updateStatus('Восстанавливаю конфигурацию…', true);
+    setTimeout(function () { updateStatus('Последняя конфигурация восстановлена', false); }, 360);
+    return true;
   }
 
   function renderTemplates(manager) {
@@ -237,14 +270,43 @@
     initialized = true;
     var brand = document.querySelector('[data-testid="text-brand"]');
     if (brand) brand.textContent = 'Конструктор этикеток';
-    restoreDraft();
+    var restoredFullConfig = restoreFullConfig();
+    if (!restoredFullConfig) restoreDraft();
     fields.forEach(function (name) { input(name).addEventListener('input', scheduleSave); });
-    updateStatus(readDraft() ? 'Черновик восстановлен' : 'Автосохранение включено', false);
+    if (!restoredFullConfig) updateStatus(readDraft() ? 'Черновик восстановлен' : 'Автосохранение включено', false);
     addEditBadge();
     enableInlineEditing();
     createTemplateManager();
     setTimeout(enforceComfortableZoom, 300);
+    if (!restoredFullConfig) setTimeout(function () { if (!readFullConfig()) saveFullConfig(); }, 600);
   }
+
+  var configChangeSelector = [
+    '[data-testid^="input-"]',
+    '[data-testid^="switch-"]',
+    '[data-testid^="slider-"]',
+    '[data-testid^="button-size-"]',
+    '[data-testid^="button-orientation-"]',
+    '[data-testid="button-reset"]',
+    '[data-testid="button-load-config"]',
+    '[data-testid="input-load-config"]',
+    '.lc-slider',
+    '#lc-logo-slider-row',
+    '[data-testid="store-tags-row"]'
+  ].join(',');
+
+  function handleConfigChange(event) {
+    if (event.type === 'mouseup' || event.type === 'pointerup' || event.type === 'touchend') {
+      scheduleFullConfigSave();
+      return;
+    }
+    var target = event.target;
+    if (target && target.closest && target.closest(configChangeSelector)) scheduleFullConfigSave();
+  }
+
+  ['click', 'input', 'change', 'keyup', 'mouseup', 'pointerup', 'touchend'].forEach(function (eventName) {
+    document.addEventListener(eventName, handleConfigChange, true);
+  });
 
   document.addEventListener('keydown', function (event) {
     if (!event.ctrlKey || event.altKey) return;
