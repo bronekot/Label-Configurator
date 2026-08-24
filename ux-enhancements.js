@@ -31,6 +31,19 @@
     try { return JSON.parse(localStorage.getItem(fullConfigStorageKey) || 'null'); } catch (error) { return null; }
   }
 
+  function getSavedAt(record) {
+    if (!record || (typeof record.savedAt !== 'number' && typeof record.savedAt !== 'string') || record.savedAt === '') return null;
+    var savedAt = Number(record.savedAt);
+    return Number.isFinite(savedAt) ? savedAt : null;
+  }
+
+  function isDraftNewer(draft, config) {
+    var draftSavedAt = getSavedAt(draft);
+    if (draftSavedAt === null) return false;
+    var configSavedAt = getSavedAt(config);
+    return configSavedAt === null || draftSavedAt > configSavedAt;
+  }
+
   function updateStatus(text, saving) {
     var status = document.querySelector('.lc-autosave');
     if (!status) return;
@@ -134,7 +147,7 @@
 
   function restoreFullConfig() {
     var config = readFullConfig();
-    if (!config || !loadFullConfig(config, true)) return false;
+    if (!config || isDraftNewer(readDraft(), config) || !loadFullConfig(config, true)) return false;
     updateStatus('Восстанавливаю конфигурацию…', true);
     setTimeout(function () { updateStatus('Последняя конфигурация восстановлена', false); }, 360);
     return true;
@@ -278,7 +291,10 @@
     enableInlineEditing();
     createTemplateManager();
     setTimeout(enforceComfortableZoom, 300);
-    if (!restoredFullConfig) setTimeout(function () { if (!readFullConfig()) saveFullConfig(); }, 600);
+    if (!restoredFullConfig) setTimeout(function () {
+      var fullConfig = readFullConfig();
+      if (!fullConfig || isDraftNewer(readDraft(), fullConfig)) saveFullConfig();
+    }, 600);
   }
 
   var configChangeSelector = [
