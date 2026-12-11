@@ -99,3 +99,8 @@ html[data-theme="dark"] .lc-ocr-status.is-error{color:#ffb4ab}
 @media(max-width:1023px){[data-testid="page-configurator"] main>.lc-workspace-column{position:static!important;max-height:none;overflow:visible}}
 @media(max-width:520px){.lc-ocr-head{padding:14px}.lc-ocr-body{padding:14px}.lc-ocr-language{font-size:10px;min-height:36px}.lc-ocr-button{min-height:44px}.lc-ocr-primary,.lc-ocr-copy{flex:1;width:100%}}
 @media print{.lc-ocr-card{display:none!important}[data-testid="page-configurator"] main>.lc-workspace-column{position:static!important;max-height:none;overflow:visible}}
+
+/* Keep the preview and collapsed photo tool alongside the settings on desktop. */
+@media screen and (min-width:1024px) and (min-height:650px){
+  [data-testid="page-configurator"] main>.lc-workspace-column:has(.lc-ocr-card.is-collapsed){position:sticky!important;top:1rem!important;z-index:2}
+}
