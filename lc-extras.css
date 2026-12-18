@@ -1,0 +1,99 @@
+/* Цвета дополнений: светлая тема по умолчанию, тёмная — при html[data-theme="dark"] */
+:root{
+  --lc-ico:#0b7f84;--lc-ico-barcode:#079297;--lc-ico-qr:#6742a8;--lc-ico-text:#315da9;
+  --lc-chip-border:#d5dde5;--lc-chip-active:#01696f;--lc-chip-ring:rgba(1,105,111,.22);
+  --lc-pc-bg:#f2f6ff;--lc-pc-border:#b8c9ec;--lc-pc-fg:#315eaa;--lc-pc-num:#0f172a;--lc-pc-muted:#64748b;--lc-pc-hover:#315eaa;
+  --lc-toast-bg:#effaf3;--lc-toast-border:#9fd8b5;--lc-toast-fg:#14532d;--lc-toast-ico:#15803d;--lc-bump:#15803d;
+}
+html[data-theme="dark"]{
+  --lc-ico:#8fb3dc;--lc-ico-barcode:#7cc3bb;--lc-ico-qr:#b4a5d6;--lc-ico-text:#8fb3dc;
+  --lc-chip-border:#3a424c;--lc-chip-active:#71a0d9;--lc-chip-ring:rgba(113,160,217,.3);
+  --lc-pc-bg:#232a33;--lc-pc-border:#3a4552;--lc-pc-fg:#a9c1dc;--lc-pc-num:#e6e9ed;--lc-pc-muted:#8b97a6;--lc-pc-hover:#71a0d9;
+  --lc-toast-bg:#1d2a24;--lc-toast-border:#3d5e4c;--lc-toast-fg:#d3e8dc;--lc-toast-ico:#8fd0a8;--lc-bump:#8fd0a8;
+}
+
+/* Иконки у подписей */
+.lc-ico{width:15px;height:15px;flex:0 0 auto;vertical-align:-3px;color:var(--lc-ico)}
+.lc-has-ico{display:inline-flex!important;align-items:center;gap:7px}
+label.lc-has-ico .lc-ico{width:14px;height:14px;opacity:.9}
+.lc-group-header.lc-hdr-ico::before{display:none!important}
+.lc-group-header .lc-group-ico{width:18px;height:18px;margin-right:2px}
+.lc-group-barcode .lc-group-ico{color:var(--lc-ico-barcode)}
+.lc-group-qr .lc-group-ico{color:var(--lc-ico-qr)}
+.lc-group-text .lc-group-ico{color:var(--lc-ico-text)}
+
+/* Логотипы на кнопках магазинов */
+[data-testid="panel-settings"] [data-testid="store-tags-row"] button.lc-logo-chip{height:32px!important;padding:4px 10px!important;border-radius:9px!important;background:#fff!important;border:2px solid var(--lc-chip-border)!important;opacity:.82;transition:opacity .15s,border-color .15s,box-shadow .15s!important}
+[data-testid="panel-settings"] [data-testid="store-tags-row"] button.lc-logo-chip:hover{opacity:1}
+[data-testid="panel-settings"] [data-testid="store-tags-row"] button.lc-logo-chip.is-active{opacity:1;border-color:var(--lc-chip-active)!important;box-shadow:0 0 0 3px var(--lc-chip-ring)!important}
+.lc-chip-logo{display:block;height:18px;width:auto;max-width:96px;object-fit:contain;pointer-events:none}
+[data-testid="store-tags-row"] button:not([data-logo]){height:32px!important}
+
+@media (max-width:680px){[data-testid="page-configurator"] [data-testid="button-batch-print"]{display:inline-flex!important}}
+/* Окно «Печать списка»: карточка автовыбора на всю ширину (в обеих темах) */
+.lc-batch-mode-auto{grid-column:1/-1!important}
+
+/* Переключатель темы */
+.lc-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;border:1px solid var(--lc-pc-border);border-radius:10px;background:var(--lc-pc-bg);color:var(--lc-pc-fg);cursor:pointer}
+.lc-theme-toggle:hover{border-color:var(--lc-pc-hover)}
+.lc-theme-toggle .lc-ico{width:18px;height:18px;color:currentColor}
+
+/* Телефон: кнопка «Печать» не вылезает за экран */
+@media (max-width:520px){
+  [data-testid="page-configurator"]>header{gap:8px}
+  [data-testid="button-print"],[data-testid="button-batch-print"]{font-size:0!important;width:44px!important;min-width:44px!important;padding:0!important;justify-content:center!important}
+  [data-testid="button-print"] span,[data-testid="button-batch-print"] span{display:none!important}
+  [data-testid="button-print"] svg,[data-testid="button-batch-print"] svg{margin:0!important}
+  [data-testid="badge-size"]{display:none!important}
+  .lc-theme-toggle{width:44px;height:44px}
+}
+
+@media print{.lc-theme-toggle{display:none!important}}
+
+/* Светлая тема: линия под шапкой — светлая (цвет рамки шёл из тёмной темы) */
+html:not([data-theme="dark"]) [data-testid="page-configurator"]>header{border-bottom-color:#e2e8f0!important}
+
+/* «Печать списка»: автовыбор на всю ширину, ниже «Только инвентарник» и «Только серийник» */
+@media (min-width:621px){.lc-batch-modes.lc-batch-modes-3{grid-template-columns:1fr 1fr!important}}
+
+/* «Типографика» в прежнем виде: старые ползунки к старой раскладке скрыты, новые — в тех же блоках */
+.lc-group-body>.lt-old{display:none!important}
+.lc-group-body>.lt-item>.lt-inline{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;margin:8px 0 0!important}
+.lc-group-body>.lt-item>.lt-inline:first-child{margin-top:0}
+.lc-group-body>.lt-item>.lt-inline>.lt-seg{display:inline-flex!important;flex:0 0 auto!important;width:auto!important}
+[data-testid="panel-settings"] .lt-foot .lt-reset{border:0!important;background:none!important;box-shadow:none!important;padding:4px!important;height:auto!important;min-height:0!important;color:var(--lc-pc-fg)!important;text-decoration:underline!important;font-size:.75rem!important}
+.lt-panel{display:flex;flex-direction:column;gap:6px}
+.lt-head{margin:6px 0 2px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--lc-pc-muted)}
+.lt-head:first-child{margin-top:0}
+.lt-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:7px 9px;border:1px solid var(--lc-chip-border);border-radius:10px}
+.lt-name{font-size:.8rem;font-weight:600;line-height:1.2}
+.lt-name small{display:block;font-size:.66rem;font-weight:400;color:var(--lc-pc-muted)}
+.lt-tools{display:flex;flex-wrap:wrap;gap:6px}
+.lt-seg{display:inline-flex;border:1px solid var(--lc-chip-border);border-radius:8px;overflow:hidden}
+[data-testid="panel-settings"] .lt-panel .lt-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:30px!important;min-width:0!important;height:30px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-right:1px solid var(--lc-chip-border)!important;border-radius:0!important;background:transparent!important;color:inherit!important;box-shadow:none!important;font-size:.9rem!important;cursor:pointer}
+[data-testid="panel-settings"] .lt-panel .lt-seg>.lt-btn:last-child{border-right:0!important}
+[data-testid="panel-settings"] .lt-panel .lt-btn:hover:not(:disabled){background:var(--lc-chip-ring)!important}
+[data-testid="panel-settings"] .lt-panel .lt-btn.is-on{background:var(--lc-chip-active)!important;color:#fff!important}
+[data-testid="panel-settings"] .lt-panel .lt-reset{border:0!important;background:none!important;box-shadow:none!important;height:auto!important;min-height:0!important}
+.lt-row .lt-tools{margin-left:auto}
+.lt-seg>.lt-btn:last-child{border-right:0}
+.lt-btn svg{width:16px;height:16px}
+.lt-btn:hover:not(:disabled){background:var(--lc-chip-ring)}
+.lt-btn.is-on{background:var(--lc-chip-active);color:#fff}
+.lt-btn:disabled{opacity:.35;cursor:default}
+.lt-btn:focus-visible{outline:2px solid var(--lc-chip-active);outline-offset:-2px}
+.lt-val{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:0 4px;border-right:1px solid var(--lc-chip-border);font:600 .78rem/1 ui-monospace,Consolas,monospace}
+.lt-foot{display:flex;justify-content:flex-end}
+.lt-reset{border:0;background:none;color:var(--lc-pc-fg);font-size:.75rem;text-decoration:underline;cursor:pointer;padding:4px}
+.lt-safe-row{padding:0 2px}
+@media (max-width:520px){[data-testid="panel-settings"] .lt-panel .lt-btn{width:36px!important;height:36px!important}}
+
+/* Полосы прокрутки всего сайта — тонкие, в цвет темы */
+:root{--lc-sb-thumb:#c3ccd6;--lc-sb-thumb-hover:#9fadbc}
+html[data-theme="dark"]{--lc-sb-thumb:#3b434d;--lc-sb-thumb-hover:#526070}
+html,.lc-batch-dialog,.lc-batch-input,[data-testid="stage-preview"]{scrollbar-width:thin;scrollbar-color:var(--lc-sb-thumb) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--lc-sb-thumb);border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--lc-sb-thumb-hover);border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}

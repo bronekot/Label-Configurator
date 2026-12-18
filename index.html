@@ -2,6 +2,19 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <script id="lc-auto-update">
+      (function () {
+        if ('serviceWorker' in navigator && window.isSecureContext) {
+          navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(function () {
+            /* Без поддержки или доступа к worker сайт работает как обычно. */
+          });
+        }
+        window.addEventListener('pageshow', function (event) {
+          /* Возврат из bfcache не запрашивает файлы: открываем актуальную страницу. */
+          if (event.persisted) window.location.reload();
+        });
+      }());
+    </script>
     <!-- убран maximum-scale=1 — блокировал зум на мобильных (WCAG 1.4.4) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Этикетки</title>
@@ -13,13 +26,43 @@
       href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DQzgibq4.js"></script>
+    <script type="module" crossorigin src="./assets/index-DQzgibq4.js?v=20261123-1"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BDEpssnV.css">
     <link rel="stylesheet" href="./modern-design.css?v=20260803-4">
-    <link rel="stylesheet" href="./x5-redesign.css?v=20260822-20">
+    <link rel="stylesheet" href="./layout.css?v=20261102-1">
+    <script>
+      /* Тема: сохранённый выбор, иначе — как в системе. Выполняется до отрисовки, чтобы не мигало. */
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('lc-theme'); } catch (e) {}
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        var dark = saved ? saved === 'dark' : !!(mq && mq.matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        window.__lcThemeMedia = saved ? (dark ? 'all' : 'not all') : '(prefers-color-scheme: dark)';
+      })();
+    </script>
+    <link id="theme-dark" rel="stylesheet" href="./theme-dark.css?v=20261103-2">
+    <script>document.getElementById('theme-dark').media = window.__lcThemeMedia;</script>
+    <link rel="stylesheet" href="./print-layout.css?v=20261123-2">
+    <link rel="stylesheet" href="./lc-extras.css?v=20261123-1">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script defer src="./ux-enhancements.js"></script>
+    <script defer src="./lc-extras.js?v=20261123-1"></script>
+    <link rel="stylesheet" href="./a4.css?v=20261103-11">
+    <script defer src="./a4.js?v=20261103-6"></script>
+    <script defer src="./label-typo.js?v=20261123-1"></script>
+    <link rel="stylesheet" href="./photo-text.css?v=20261124-14">
+    <link rel="stylesheet" href="./form-controls.css?v=20261124-3">
+    <link rel="stylesheet" href="./disclosure.css?v=20261124-2">
+    <script defer src="./disclosure.js?v=20261124-2"></script>
+    <script defer src="./photo-ocr.js?v=20261124-3"></script>
+    <script defer src="./photo-barcode.js?v=20261124-4"></script>
+    <script defer src="./handwriting.js?v=20261124-13"></script>
+    <script defer src="./photo-auto.js?v=20261124-4"></script>
+    <script defer src="./photo-text.js?v=20261124-13"></script>
+    <link rel="stylesheet" href="./select-menu.css?v=20261124-2">
+    <script defer src="./select-menu.js?v=20261124-3"></script>
   </head>
   <body>
     <div id="root"></div>
@@ -35,6 +78,12 @@
   'use strict';
 
   function getJsPDF() { return window.jspdf && window.jspdf.jsPDF; }
+
+  function barcodeError(value) {
+    return /[^\x20-\x7e]/.test(String(value || '')) ?
+      'Для штрихкода используйте латинские буквы, цифры и знаки вроде «-» или «/». Кириллица и эмодзи не поддерживаются.' : '';
+  }
+  window.__lcBarcodeError = barcodeError;
 
   /* ── Save / Load config with our CSS-var fields ──────────────────────── */
 
@@ -117,12 +166,15 @@
     /* Merge our CSS-variable fields */
     return Object.assign(cfg, getLcVars(), {
       storeLogo:      window.__lcActiveLogo  || null,
-      storeLogoScale: window.__lcLogoScale   || 1.0
+      storeLogoScale: window.__lcLogoScale   || 1.0,
+      typography:    window.__lcGetTypography ? window.__lcGetTypography() : null
     });
   }
 
   /* Apply our CSS-var fields from a loaded config object */
   function applyLcVars(cfg) {
+    /* Старые файлы без typography открываются с исходным оформлением. */
+    if (window.__lcSetTypography) window.__lcSetTypography(cfg.typography);
     if (typeof cfg.lcCodesOffsetX   === 'number') window.__lcApplyVar('--codes-offset-x',   cfg.lcCodesOffsetX,   'px');
     if (typeof cfg.lcBarcodeOffsetX === 'number') window.__lcApplyVar('--barcode-offset-x', cfg.lcBarcodeOffsetX, 'px');
     if (typeof cfg.lcQrOffsetX      === 'number') window.__lcApplyVar('--qr-offset-x',      cfg.lcQrOffsetX,      'px');
@@ -236,6 +288,7 @@
 
   /* PDF generation */
   function generatePDF() {
+    if (window.__lcValidateCurrentBarcode && !window.__lcValidateCurrentBarcode(true)) return;
     if (!getJsPDF())         { alert('jsPDF не загружен');       return; }
     if (!window.html2canvas) { alert('html2canvas не загружен'); return; }
 
@@ -268,37 +321,33 @@
       'font-family:Inter,system-ui,-apple-system,sans-serif'
     ].join(';');
 
-    var sz = clone.querySelector('.label-safezone');
-    if (sz) sz.style.display = 'none';
-
-    clone.querySelectorAll('*').forEach(function (el) {
-      var cs = getComputedStyle(el);
-      if (cs.overflow === 'hidden' || cs.overflowX === 'hidden' || cs.overflowY === 'hidden')
-        el.style.overflow = 'visible';
-      if (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') {
-        el.style.webkitLineClamp = 'unset';
-        el.style.display = 'block';
-      }
-    });
-
     wrapper.appendChild(clone);
     document.body.appendChild(wrapper);
+    /* Служебные рамки не являются частью печатного макета. */
+    clone.style.setProperty('border', 'none', 'important');
+    clone.style.setProperty('border-radius', '0', 'important');
+    clone.querySelectorAll('.label-safezone, .lc-live-safe').forEach(function (el) { el.remove(); });
+    /* html2canvas 1.4.1 измеряет базовую линию шрифта картинкой 1×1.
+       Общий reset CSS делает img блочным и ломает это измерение. */
+    var metricsStyle = document.createElement('style');
+    metricsStyle.textContent = 'img[width="1"][height="1"]{display:inline-block!important}';
+    document.head.appendChild(metricsStyle);
 
     html2canvas(clone, {
       scale: 6, useCORS: true, allowTaint: true,
       backgroundColor: '#ffffff', logging: false,
       width: naturalW, height: naturalH, x: 0, y: 0
     }).then(function (canvas) {
-      document.body.removeChild(wrapper);
+      wrapper.remove(); metricsStyle.remove();
       var imgData = canvas.toDataURL('image/png');
       var doc = new (getJsPDF())({
         orientation: physW >= physH ? 'landscape' : 'portrait',
-        unit: 'mm', format: [physW, physH]
+        unit: 'mm', format: [physW, physH], compress: true
       });
-      doc.addImage(imgData, 'PNG', 0, 0, physW, physH);
+      doc.addImage(imgData, 'PNG', 0, 0, physW, physH, undefined, 'FAST');
       doc.save('label.pdf');
     }).catch(function (err) {
-      document.body.removeChild(wrapper);
+      wrapper.remove(); metricsStyle.remove();
       console.error(err);
       alert('Ошибка PDF: ' + err.message);
     });
@@ -543,13 +592,15 @@
   }
 
   /* Create a collapsible group wrapper with a title */
+  var groupSequence = 0;
   function makeGroup(title, open) {
     var group = document.createElement('div');
     var kind = title === 'Штрихкод' ? 'barcode' : (title.indexOf('QR') === 0 ? 'qr' : 'text');
     group.className = 'lc-group lc-group-' + kind;
 
-    var hdr = document.createElement('div');
+    var hdr = document.createElement('button'); hdr.type = 'button';
     hdr.className = 'lc-group-header';
+    hdr.setAttribute('aria-expanded', String(open));
 
     var titleEl = document.createElement('span');
     titleEl.className = 'lc-group-title';
@@ -565,18 +616,22 @@
     chevron.setAttribute('stroke-linejoin', 'round');
     chevron.setAttribute('class', 'lc-group-chevron' + (open ? ' open' : ''));
     var path = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    path.setAttribute('points', '6 9 12 15 18 9');
+    path.setAttribute('points', '9 6 15 12 9 18');
     chevron.appendChild(path);
 
-    hdr.appendChild(titleEl);
     hdr.appendChild(chevron);
+    hdr.appendChild(titleEl);
 
     var body = document.createElement('div');
     body.className = 'lc-group-body' + (open ? '' : ' collapsed');
+    body.id = 'lc-settings-group-' + (++groupSequence); body.hidden = !open;
+    hdr.setAttribute('aria-controls', body.id);
 
     hdr.addEventListener('click', function () {
-      var isOpen = !body.classList.contains('collapsed');
-      body.classList.toggle('collapsed', isOpen);
+      var isOpen = hdr.getAttribute('aria-expanded') === 'true';
+      hdr.setAttribute('aria-expanded', String(!isOpen));
+      if (window.__lcDisclosure) window.__lcDisclosure.set(body, !isOpen);
+      else { body.hidden = isOpen; body.classList.toggle('collapsed', isOpen); }
       chevron.classList.toggle('open', !isOpen);
     });
 
@@ -673,7 +728,7 @@
   /* ── SVG logos — paths to real files ───────────────────────────────── */
   var LOGOS = {
     'Перекрёсток': './perekrestok-logo.svg',
-    'Пятёрочка':   './pyaterochka-horizontal-logo.svg',
+    'Пятёрочка':   './pyaterochka-logo.svg',
     'Чижик':       './chizhik-horizontal-logo.svg'
   };
 
@@ -763,7 +818,7 @@
     logoOverlay.src = LOGOS[name];
     logoOverlay.alt = name;
     /* Use darker threshold for Perekrestok to force all shades to black */
-    if (name === 'Перекрёсток') {
+    if (name === 'Перекрёсток' || name === 'Пятёрочка') {
       logoOverlay.style.filter = 'url(#lc-threshold-dark)';
     }
     applyLogoSize();
@@ -793,6 +848,8 @@
     if (!row) return;
     Array.from(row.querySelectorAll('button[data-logo]')).forEach(function (btn) {
       var isActive = btn.getAttribute('data-logo') === activeName;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       btn.style.background  = isActive ? 'hsl(var(--primary))' : 'hsl(var(--secondary))';
       btn.style.color       = isActive ? 'hsl(var(--primary-foreground))' : 'hsl(var(--secondary-foreground))';
       btn.style.borderColor = isActive ? 'hsl(var(--primary))' : 'hsl(var(--border))';
@@ -1056,6 +1113,10 @@
   .lc-batch-close{border:0;background:transparent;color:#64748b;font-size:28px;line-height:1;cursor:pointer}
   .lc-batch-body{padding:8px 22px 22px}.lc-batch-example{margin:0 0 8px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#475569}
   .lc-batch-input{box-sizing:border-box;width:100%;min-height:240px;resize:vertical;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0f172a;background:#fff}
+  .lc-batch-editor{position:relative}.lc-batch-editor .lc-batch-input{display:block;white-space:pre;overflow-wrap:normal;overflow:auto}
+  .lc-batch-highlights{position:absolute;overflow:hidden;pointer-events:none;z-index:1}.lc-batch-highlight{position:absolute;left:0;right:0;box-sizing:border-box;border-left:3px solid #dc2626;background:rgba(239,68,68,.16)}
+  .lc-batch-errors{display:grid;gap:4px;max-height:160px;overflow:auto;margin-top:4px}.lc-batch-errors:empty{display:none}.lc-batch-error-link{display:block;width:100%;padding:6px 8px;border:1px solid rgba(220,38,38,.25);border-radius:6px;background:rgba(239,68,68,.08);color:#b91c1c;font:inherit;font-size:12px;text-align:left;overflow-wrap:anywhere;cursor:pointer}.lc-batch-error-link:hover{background:rgba(239,68,68,.16)}.lc-batch-error-link:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+  html[data-theme="dark"] .lc-batch-error-link{color:#fca5a5;border-color:rgba(252,165,165,.35)}
   .lc-batch-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:5px 0 16px}.lc-batch-mode{position:relative;display:block}.lc-batch-mode input{position:absolute;opacity:0;pointer-events:none}.lc-batch-mode-content{display:block;height:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#f8fafc;cursor:pointer;transition:.15s}.lc-batch-mode-content strong,.lc-batch-mode-content small{display:block}.lc-batch-mode-content strong{font-size:13px;color:#0f172a}.lc-batch-mode-content small{margin-top:3px;font-size:11px;line-height:1.35;color:#64748b}.lc-batch-mode input:checked+.lc-batch-mode-content{border-color:#01696f;background:#ecfdf5;box-shadow:0 0 0 2px rgba(1,105,111,.12)}
   .lc-batch-status{min-height:20px;margin-top:8px;color:#475569;font-size:13px}.lc-batch-status.is-error{color:#b91c1c}
   .lc-print-note{margin-top:12px;padding:10px 12px;border:1px solid #f0c36a;border-radius:8px;background:#fff8e6;color:#744d08;font-size:12px;line-height:1.45}.lc-print-note strong{font-weight:700}
@@ -1099,7 +1160,7 @@
 
   function detectCodeType(value) {
     var code = String(value || '').trim();
-    return /^(?:s\s*\/?\s*n|sn|serial|ser(?:ial)?|СЃРµСЂ|СЃРЅ)[\s:._-]*/i.test(code) ? 'serial' : 'inventory';
+    return (/^(?:s\s*\/?\s*n|serial|ser)(?=[\s:.№#_-]|\d)/i.test(code) || /^(?:сер(?:ийный)?|с\s*\/\s*н|сн)(?=[\s:.№#_-])/i.test(code)) ? 'serial' : 'inventory';
   }
 
   function cleanBatchCell(value) {
@@ -1107,7 +1168,7 @@
   }
 
   function captureBatchLogo(source) {
-    var logos = { 'Перекрёсток': './perekrestok-logo.svg', 'Пятёрочка': './pyaterochka-horizontal-logo.svg', 'Чижик': './chizhik-horizontal-logo.svg' };
+    var logos = { 'Перекрёсток': './perekrestok-logo.svg', 'Пятёрочка': './pyaterochka-logo.svg', 'Чижик': './chizhik-horizontal-logo.svg' };
     var current = source && source.querySelector('#lc-store-logo');
     if (current) return { node: current.cloneNode(true), src: current.getAttribute('src'), alt: current.getAttribute('alt') || '' };
     var name = window.__lcActiveLogo;
@@ -1138,62 +1199,277 @@
     }));
   }
 
-  function createPrintSheet(source, row, logo) {
+  /* ── Лист пакетной печати ──────────────────────────────────────────
+     Размер листа = выбранный размер этикетки. Коды подгоняются под целое число
+     точек принтера (203 dpi), чтобы штрихкод и QR гарантированно читались. */
+  var DOT_MM = 25.4 / 203;
+  var PX_MM = 25.4 / 96;
+
+  function applySheetSize(sheet, source) {
+    var w = 58, h = 40;
+    if (source) {
+      var sw = parseFloat(source.style.width), sh = parseFloat(source.style.height);
+      if (sw > 0 && sh > 0) { w = sw * PX_MM; h = sh * PX_MM; }
+    }
+    var portrait = h > w * 1.2;
+    var k = portrait ? Math.min(w / 50, h / 62) : Math.min(w / 58, h / 40);
+    var safeText = document.querySelector('[data-testid="text-safe-margin"]');
+    var pad = safeText ? parseFloat(String(safeText.textContent).replace(',', '.')) : NaN;
+    if (!(pad >= 0 && pad <= 10)) pad = 3;
+    pad = Math.min(pad, Math.min(w, h) * 0.1); /* на 32×25 отступ 3.5 мм съедал половину места */
+    sheet.classList.toggle('lc-portrait', portrait);
+    sheet.style.setProperty('--sheet-w', w.toFixed(2) + 'mm');
+    sheet.style.setProperty('--sheet-h', h.toFixed(2) + 'mm');
+    sheet.style.setProperty('--sheet-pad', pad.toFixed(2) + 'mm');
+    sheet.style.setProperty('--k', k.toFixed(3));
+    sheet.__k = k; sheet.__size = Math.round(w) + '×' + Math.round(h);
+  }
+
+  function stripTestIds(node) {
+    if (node.removeAttribute) node.removeAttribute('data-testid');
+    Array.from(node.querySelectorAll('[data-testid]')).forEach(function (n) { n.removeAttribute('data-testid'); });
+    return node;
+  }
+
+  function createPrintSheet(source, row, logo, single) {
+    var has = function (id) { return !!source.querySelector('[data-testid="preview-' + id + '"]'); };
+    var showBarcode = has('barcode') && !!row.inventory && !window.__lcBarcodeError(row.inventory);
+    var showQr = has('qr') && (!!row.serial || (single && !!row.inventory));
+    var mode = showBarcode && showQr ? 'full' : (showBarcode ? 'inventory' : (showQr ? 'serial' : 'text'));
     var sheet = document.createElement('section');
-    sheet.className = 'lc-print-label lc-print-sheet lc-mode-' + row.mode;
+    sheet.className = 'lc-print-label lc-print-sheet lc-mode-' + mode;
+    applySheetSize(sheet, source);
+    ['--print-offset-x', '--print-offset-y'].forEach(function (v) {
+      var val = source.style.getPropertyValue(v); if (val) sheet.style.setProperty(v, val);
+    });
 
     var header = document.createElement('div'); header.className = 'lc-print-sheet-header';
-    var titleLine = document.createElement('div'); titleLine.className = 'lc-print-sheet-title'; titleLine.textContent = row.title;
-    header.appendChild(titleLine);
-    if (row.inventory) { var inv = document.createElement('div'); inv.className = 'lc-print-sheet-meta'; inv.innerHTML = '<b>Инв:</b> <span></span>'; inv.querySelector('span').textContent = row.inventory; header.appendChild(inv); }
-    if (row.serial) { var sn = document.createElement('div'); sn.className = 'lc-print-sheet-meta'; sn.innerHTML = '<b>S/N:</b> <span></span>'; sn.querySelector('span').textContent = row.serial; header.appendChild(sn); }
+    if (has('title') && row.title) { var titleLine = document.createElement('div'); titleLine.className = 'lc-print-sheet-title'; titleLine.textContent = row.title; header.appendChild(titleLine); }
+    if (has('inventory') && row.inventory) { var inv = document.createElement('div'); inv.className = 'lc-print-sheet-meta'; inv.innerHTML = '<b>Инв:</b> <span></span>'; inv.querySelector('span').textContent = row.inventory; header.appendChild(inv); }
+    if (has('serial') && row.serial) { var sn = document.createElement('div'); sn.className = 'lc-print-sheet-meta'; sn.innerHTML = '<b>S/N:</b> <span></span>'; sn.querySelector('span').textContent = row.serial; header.appendChild(sn); }
 
     var codes = document.createElement('div'); codes.className = 'lc-print-sheet-codes';
-    if (row.inventory) {
-      var barcodeSource = source.querySelector('[data-testid="preview-barcode"]');
+    if (showBarcode) {
+      var barcodeSource = source.querySelector('[data-testid="preview-barcode"] svg');
       if (barcodeSource) {
-        var barcode = barcodeSource.cloneNode(true); barcode.className = 'lc-print-sheet-barcode'; barcode.removeAttribute('style');
-        var oldTexts = barcode.querySelectorAll('svg text'); Array.from(oldTexts).forEach(function (node) { node.remove(); });
-        var value = document.createElement('span'); value.className = 'lc-print-sheet-code-value'; value.textContent = row.inventory; barcode.appendChild(value); codes.appendChild(barcode);
+        var barcode = document.createElement('div'); barcode.className = 'lc-print-sheet-barcode';
+        var svg = stripTestIds(barcodeSource.cloneNode(true));
+        Array.from(svg.querySelectorAll('text')).forEach(function (n) { n.remove(); });
+        svg.removeAttribute('style'); svg.removeAttribute('width'); svg.removeAttribute('height');
+        svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('shape-rendering', 'crispEdges');
+        barcode.appendChild(svg);
+        var value = document.createElement('span'); value.className = 'lc-print-sheet-code-value'; value.textContent = row.inventory; barcode.appendChild(value);
+        codes.appendChild(barcode);
       }
     }
-    if (row.serial) {
-      var qrSource = source.querySelector('[data-testid="preview-qr"]');
-      if (qrSource) { var qr = qrSource.cloneNode(true); qr.className = 'lc-print-sheet-qr'; qr.removeAttribute('style'); codes.appendChild(qr); }
+    if (showQr) {
+      var qrSource = source.querySelector('[data-testid="preview-qr"] svg, [data-testid="preview-qr"] canvas');
+      if (qrSource) {
+        var qr = document.createElement('div'); qr.className = 'lc-print-sheet-qr';
+        var q;
+        if (qrSource.tagName.toLowerCase() === 'canvas') { q = document.createElement('img'); q.src = qrSource.toDataURL(); }
+        else { q = stripTestIds(qrSource.cloneNode(true)); q.removeAttribute('style'); q.removeAttribute('width'); q.removeAttribute('height'); q.setAttribute('shape-rendering', 'crispEdges'); }
+        qr.appendChild(q); codes.appendChild(qr);
+      }
     }
 
     var footer = document.createElement('div'); footer.className = 'lc-print-sheet-footer';
-    if (logo && logo.src) {
-      var logoImage = logo.node ? logo.node.cloneNode(true) : document.createElement('img');
-      logoImage.removeAttribute('id'); logoImage.removeAttribute('style'); logoImage.className = 'lc-print-sheet-logo'; logoImage.src = logo.src; logoImage.alt = logo.alt || ''; footer.appendChild(logoImage);
+    if (!has('store')) {
+      footer.classList.add('is-empty');
+    } else if (logo && logo.src) {
+      var logoImage = document.createElement('img');
+      logoImage.className = 'lc-print-sheet-logo'; logoImage.src = logo.src; logoImage.alt = logo.alt || '';
+      logoImage.style.setProperty('filter', (logo.alt === 'Перекрёсток' || logo.alt === 'Пятёрочка') ? 'url(#lc-threshold-dark)' : 'url(#lc-threshold)', 'important');
+      var logoScale = window.__lcLogoScale || 1;
+      if (logoScale !== 1) footer.style.setProperty('--logo-scale', String(logoScale));
+      footer.appendChild(logoImage);
     } else {
-      var storeInput = field('store'); footer.textContent = storeInput ? storeInput.value : '';
+      var storeInput = field('store'), storeText = storeInput ? storeInput.value.trim() : '';
+      footer.textContent = /^название\s+магазина$/i.test(storeText) ? '' : storeText; /* заглушку из формы не печатаем */
+      if (!footer.textContent) footer.classList.add('is-empty');
     }
     sheet.appendChild(header); sheet.appendChild(codes); sheet.appendChild(footer);
     return sheet;
   }
 
-  function parseRows(text) {
-    var rows = [], errors = [];
+  /* Подгоняет коды под реальное место (лист должен быть в DOM и видим).
+     Возвращает описание проблемы или ''. */
+  /* Крупный текст: если название / Инв / S/N не помещаются над кодами,
+     уменьшаем их ровно настолько, чтобы строки не резались. */
+  function fitSheetText(sheet) {
+    var header = sheet.querySelector('.lc-print-sheet-header');
+    sheet.style.setProperty('--fit', '1');
+    if (!header) return 1;
+    var title = header.querySelector('.lc-print-sheet-title');
+    function over() {
+      return header.scrollHeight > header.clientHeight + 1 ||
+        (title && (title.scrollHeight > title.clientHeight + 1 || title.scrollWidth > title.clientWidth + 1));
+    }
+    var fit = 1;
+    while (over() && fit > 0.35) { fit = Math.round((fit - 0.05) * 100) / 100; sheet.style.setProperty('--fit', String(fit)); }
+    return fit;
+  }
+
+  function fitSheetCodes(sheet) {
+    fitSheetText(sheet);
+    var k = sheet.__k || 1, problems = [];
+    var codes = sheet.querySelector('.lc-print-sheet-codes');
+    var barcode = sheet.querySelector('.lc-print-sheet-barcode');
+    var qr = sheet.querySelector('.lc-print-sheet-qr');
+    var portrait = sheet.classList.contains('lc-portrait');
+    var rowW = codes.clientWidth * PX_MM, rowH = codes.clientHeight * PX_MM, gap = 2.5 * k;
+    /* «Типографика»: ширина штрихкода и размер QR (1 = максимум, что помещается) */
+    var rootCs = getComputedStyle(document.documentElement);
+    var bcF = parseFloat(rootCs.getPropertyValue('--lt-bc-w')) || 1, qrF = parseFloat(rootCs.getPropertyValue('--lt-qr')) || 1;
+    var qrMm = 0;
+
+    if (qr) {
+      var q = qr.firstElementChild, modules = 21;
+      var vb = q && q.getAttribute && q.getAttribute('viewBox');
+      if (vb) modules = parseFloat(vb.split(/[\s,]+/)[2]) || 21;
+      /* базовый размер (1.00×) и плавное изменение ползунком «QR размер» */
+      var baseQ = Math.min(rowH, (barcode ? 18 : 26) * k);
+      if (barcode && !portrait) baseQ = Math.min(baseQ, rowW * 0.42);
+      if (barcode && portrait) baseQ = Math.min(baseQ, rowH * 0.55);
+      var hardQ = Math.min(rowH, barcode && !portrait ? rowW * 0.6 : rowW);
+      var minQ = modules * 2 * DOT_MM; /* не мельче 2 точек на модуль */
+      qrMm = Math.min(hardQ, Math.max(minQ, baseQ * qrF));
+      if (qrMm / modules < 2 * DOT_MM - 1e-6) problems.push('QR слишком мелкий');
+      qr.style.width = qrMm.toFixed(3) + 'mm'; qr.style.height = qrMm.toFixed(3) + 'mm';
+    }
+
+    if (barcode) {
+      var svg = barcode.querySelector('svg');
+      var bars = Array.from(svg.querySelectorAll('g rect'));
+      if (!bars.length) bars = Array.from(svg.querySelectorAll('rect')).slice(1);
+      var unit = Infinity, minX = Infinity, maxX = -Infinity, barH = 0;
+      bars.forEach(function (b) {
+        var x = parseFloat(b.getAttribute('x')) || 0, bw = parseFloat(b.getAttribute('width')) || 0, bh = parseFloat(b.getAttribute('height')) || 0;
+        var g = b.parentNode && b.parentNode.getAttribute && b.parentNode.getAttribute('transform');
+        var m = g && /translate\(\s*([-\d.]+)/.exec(g); if (m) x += parseFloat(m[1]);
+        if (bw > 0) unit = Math.min(unit, bw);
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x + bw); barH = Math.max(barH, bh);
+      });
+      if (isFinite(unit) && maxX > minX) {
+        var modulesB = Math.round((maxX - minX) / unit);
+        var avail = (portrait || !qr) ? rowW : rowW - qrMm - gap;
+        /* максимум: с тихой зоной ≈ 6 модулей с каждой стороны, но не толще 4 точек на полоску;
+           минимум: 2 точки на полоску. Ползунок «Штрих ширина» плавно ведёт между ними (0.40× → 1.00×). */
+        var maxW = Math.min(avail * modulesB / (modulesB + 12), modulesB * 4 * DOT_MM);
+        var minW = modulesB * 2 * DOT_MM;
+        var bwMm;
+        if (maxW >= minW) {
+          var t = Math.max(0, Math.min(1, (bcF - 0.4) / 0.6));
+          bwMm = minW + (maxW - minW) * t;
+        } else {
+          /* не помещается даже по 2 точки — целая 1 точка на полоску (дробная читается хуже) */
+          bwMm = modulesB * Math.max(1, Math.floor(avail / (modulesB * DOT_MM))) * DOT_MM;
+          problems.push(bwMm > avail + 0.01 ? 'штрихкод не помещается' : 'штрихкод слишком длинный');
+          bwMm = Math.min(bwMm, avail);
+        }
+        svg.setAttribute('viewBox', minX + ' 0 ' + (maxX - minX) + ' ' + (barH || 1));
+        svg.style.width = bwMm.toFixed(3) + 'mm';
+        barcode.style.width = bwMm.toFixed(3) + 'mm';
+      }
+    }
+    return problems.join(', ');
+  }
+
+  function parseRows(text, mode) {
+    mode = mode || 'auto';
+    var rows = [], errors = [], errorDetails = [], seenData = false;
+    function invalid(line, reason) { errors.push(line); errorDetails.push({ line: line, reason: reason }); }
     text.split(/\r?\n/).forEach(function (raw, index) {
       if (!raw.trim()) return;
       var separator = raw.indexOf('\t') >= 0 ? '\t' : (raw.indexOf(';') >= 0 ? ';' : '|');
       var cols = raw.split(separator).map(cleanBatchCell);
-      if (cols.length < 2 || !cols[0]) { errors.push(index + 1); return; }
+      /* Строка-заголовок из Excel («Название | Инв. номер | S/N») — пропускаем */
+      if (!seenData && /^(назв|наимен|оборуд|name|title)/i.test(cols[0] || '') && /^(инв|inv|номер|№|s\s*\/?\s*n|сер|с\/н|serial|$)/i.test(cols[1] || '')) return;
+      seenData = true;
+      if (cols.length > 3) cols = cols.slice(0, 3); /* лишние столбцы Excel не должны попадать в QR */
+      if (!cols[0]) { invalid(index + 1, 'Не указано название оборудования.'); return; }
+      if (cols.length < 2) { invalid(index + 1, 'Не найден столбец с номером. Разделите название и номер табуляцией, «;» или «|».'); return; }
       var row = { title: cols[0], inventory: '', serial: '', mode: '' };
-      if (cols.length >= 3) {
+      if (mode === 'inventory') {
+        /* принудительно: только инвентарник (2-й столбец), S/N игнорируется */
         row.inventory = cols[1];
-        row.serial = cols.slice(2).join(separator).trim();
-      } else if (detectCodeType(cols[1]) === 'serial') row.serial = cols[1];
+      } else if (mode === 'serial') {
+        /* принудительно: только серийник — 3-й столбец, а если столбцов 2, то 2-й */
+        var snRaw = cols.length >= 3 ? cols[2] : cols[1];
+        row.serial = snRaw ? (snRaw.replace(/^(?:s\s*\/?\s*n|serial|ser|сер(?:ийный)?|с\s*\/\s*н|сн)(?:\s*(?:номер|№|no\.?))?(?:\s*[:.№#]\s*|\s+)/i, '') || snRaw) : '';
+      } else if (cols.length >= 3) {
+        row.inventory = cols[1];
+        row.serial = cols[2] ? (cols[2].replace(/^(?:s\s*\/?\s*n|serial|ser|сер(?:ийный)?|с\s*\/\s*н|сн)(?:\s*(?:номер|№|no\.?))?(?:\s*[:.№#]\s*|\s+)/i, '') || cols[2]) : '';
+      } else if (detectCodeType(cols[1]) === 'serial') row.serial = cols[1].replace(/^(?:s\s*\/?\s*n|serial|ser|сер(?:ийный)?|с\s*\/\s*н|сн)(?:\s*(?:номер|№|no\.?))?(?:\s*[:.№#]\s*|\s+)/i, '') || cols[1];
       else row.inventory = cols[1];
-      if (!row.inventory && !row.serial) { errors.push(index + 1); return; }
+      if (!row.inventory && !row.serial) {
+        invalid(index + 1, mode === 'inventory' ? 'Не указан инвентарный номер во 2-м столбце.' :
+          mode === 'serial' ? 'Не указан S/N в ' + (cols.length >= 3 ? '3-м' : '2-м') + ' столбце.' : 'Не указан инвентарный номер или S/N.');
+        return;
+      }
       row.mode = row.inventory && row.serial ? 'full' : (row.inventory ? 'inventory' : 'serial');
+      var codeError = window.__lcBarcodeError(row.inventory);
+      if (codeError) { invalid(index + 1, codeError); return; }
       rows.push(row);
     });
-    return { rows: rows, errors: errors };
+    return { rows: rows, errors: errors, errorDetails: errorDetails };
   }
 
-  function closeDialog() { if (dialog) { dialog.remove(); dialog = null; } }
+  window.__lcParseRows = parseRows; /* тот же разбор списка нужен листу A4 */
+  var batchResizeObserver = null;
+  function closeDialog() {
+    if (batchResizeObserver) { batchResizeObserver.disconnect(); batchResizeObserver = null; }
+    if (dialog) { dialog.remove(); dialog = null; }
+  }
+
+  /* Подсветка поверх textarea: не мешает вводу и остаётся на нужной строке при прокрутке. */
+  function syncBatchHighlights() {
+    if (!dialog) return;
+    var input = dialog.querySelector('.lc-batch-input'), layer = dialog.querySelector('.lc-batch-highlights');
+    var css = getComputedStyle(input), lineHeight = parseFloat(css.lineHeight);
+    layer.style.top = input.clientTop + 'px'; layer.style.left = input.clientLeft + 'px';
+    layer.style.width = input.clientWidth + 'px'; layer.style.height = input.clientHeight + 'px';
+    Array.from(layer.children).forEach(function (mark) {
+      mark.style.top = (parseFloat(css.paddingTop) + (Number(mark.dataset.line) - 1) * lineHeight - input.scrollTop) + 'px';
+      mark.style.height = lineHeight + 'px';
+    });
+  }
+
+  function focusBatchLine(line) {
+    if (!dialog) return;
+    var input = dialog.querySelector('.lc-batch-input'), lines = input.value.split('\n'), start = 0;
+    for (var i = 0; i < line - 1; i++) start += lines[i].length + 1;
+    input.focus(); input.setSelectionRange(start, start + lines[line - 1].length);
+    var css = getComputedStyle(input), lineHeight = parseFloat(css.lineHeight);
+    input.scrollTop = Math.max(0, parseFloat(css.paddingTop) + (line - 1) * lineHeight - (input.clientHeight - lineHeight) / 2);
+    input.scrollLeft = 0;
+    syncBatchHighlights();
+  }
+
+  function validateBatchInput(parsed, focusFirst) {
+    var input = dialog.querySelector('.lc-batch-input'), status = dialog.querySelector('.lc-batch-status');
+    var layer = dialog.querySelector('.lc-batch-highlights'), list = dialog.querySelector('.lc-batch-errors');
+    parsed = parsed || parseRows(input.value, dialog.querySelector('[name="lc-print-mode"]:checked').value);
+    layer.replaceChildren(); list.replaceChildren();
+    input.setAttribute('aria-invalid', parsed.errors.length ? 'true' : 'false');
+    status.className = 'lc-batch-status' + (parsed.errors.length ? ' is-error' : '');
+    if (parsed.errors.length) {
+      status.textContent = 'Не удаётся напечатать строки: ' + parsed.errors.join(', ') + '. Нажмите на ошибку, чтобы перейти к строке.';
+      parsed.errorDetails.forEach(function (error) {
+        var mark = document.createElement('div'); mark.className = 'lc-batch-highlight'; mark.dataset.line = error.line;
+        layer.appendChild(mark);
+        var link = document.createElement('button'); link.type = 'button'; link.className = 'lc-batch-error-link';
+        link.textContent = 'Строка ' + error.line + ': ' + error.reason;
+        link.onclick = function () { focusBatchLine(error.line); };
+        list.appendChild(link);
+      });
+    } else {
+      status.textContent = parsed.rows.length ? 'Готово к печати: ' + parsed.rows.length + ' этикеток.' : status.dataset.help;
+    }
+    syncBatchHighlights();
+    if (focusFirst && parsed.errors.length) focusBatchLine(parsed.errors[0]);
+    return parsed;
+  }
   function openDialog() {
     if (dialog) return;
     dialog = document.createElement('div');
@@ -1207,42 +1483,190 @@
       '<label class="lc-batch-mode"><input type="radio" name="lc-print-mode" value="inventory"><span class="lc-batch-mode-content"><strong>Инвентарник</strong><small>Название, магазин, инвентарник и штрихкод</small></span></label>' +
       '<label class="lc-batch-mode"><input type="radio" name="lc-print-mode" value="serial"><span class="lc-batch-mode-content"><strong>S/N</strong><small>Название, магазин, S/N и QR‑код</small></span></label></div>' +
       '<p class="lc-batch-example">Название оборудования ; Инвентарный номер ; Серийный номер</p>' +
-      '<textarea class="lc-batch-input" spellcheck="false" placeholder="Ноутбук Lenovo ThinkPad T14; CH00209875; SN-2026-000184\nМонитор Samsung 24; CH00209876; SN-2026-000185"></textarea>' +
-      '<div class="lc-batch-status">Можно вставить данные из Excel (3 столбца) или разделить поля точкой с запятой.</div>' +
+      '<div class="lc-batch-editor"><textarea class="lc-batch-input" wrap="off" spellcheck="false" aria-label="Список этикеток: одна строка на этикетку" aria-describedby="lc-batch-status" placeholder="Ноутбук Lenovo ThinkPad T14; CH00209875; SN-2026-000184\nМонитор Samsung 24; CH00209876; SN-2026-000185"></textarea>' +
+      '<div class="lc-batch-highlights" aria-hidden="true"></div></div>' +
+      '<div class="lc-batch-status" id="lc-batch-status" role="status" aria-live="polite">Можно вставить данные из Excel (3 столбца) или разделить поля точкой с запятой.</div>' +
+      '<div class="lc-batch-errors" aria-label="Ошибки в строках списка"></div>' +
       '<div class="lc-print-note"><strong>В окне печати:</strong> отключите «Колонтитулы», чтобы на этикетках не было даты, localhost и номера страницы.</div>' +
       '<div class="lc-batch-actions"><button class="lc-batch-btn lc-batch-cancel" type="button">Отмена</button><button class="lc-batch-btn lc-batch-btn-primary lc-batch-start" type="button">Печатать все</button></div></div></section>';
     document.body.appendChild(dialog);
-    dialog.querySelector('.lc-batch-modes').innerHTML =
-      '<label class="lc-batch-mode lc-batch-mode-auto"><input type="radio" name="lc-print-mode" value="auto" checked>' +
-      '<span class="lc-batch-mode-content"><strong>Автовыбор макета</strong><small>Для каждой строки будет выбран подходящий вариант: полный, с инвентарником или с S/N</small></span></label>';
-    dialog.querySelector('.lc-batch-example').textContent = 'Название ; Инвентарный номер ; S/N   или   Название ; номер';
-    dialog.querySelector('.lc-batch-status').textContent = 'Можно смешивать строки из 2 и 3 столбцов — тип этикетки определяется автоматически.';
+    var savedMode = 'auto';
+    try { savedMode = localStorage.getItem('lc-batch-mode') || 'auto'; } catch (e) {}
+    if (['auto', 'inventory', 'serial'].indexOf(savedMode) < 0) savedMode = 'auto';
+    var modeHtml = function (value, title, text, extra) {
+      return '<label class="lc-batch-mode' + (extra || '') + '"><input type="radio" name="lc-print-mode" value="' + value + '"' + (value === savedMode ? ' checked' : '') + '>' +
+        '<span class="lc-batch-mode-content"><strong>' + title + '</strong><small>' + text + '</small></span></label>';
+    };
+    var modesEl = dialog.querySelector('.lc-batch-modes');
+    modesEl.classList.add('lc-batch-modes-3');
+    modesEl.innerHTML =
+      modeHtml('auto', 'Автовыбор макета', 'Для каждой строки свой вариант: полный, с инвентарником или с S/N', ' lc-batch-mode-auto') +
+      modeHtml('inventory', 'Инвентарник', 'Весь список: название, Инв и штрихкод. S/N не печатается') +
+      modeHtml('serial', 'S/N', 'Весь список: название, S/N и QR. Инв не печатается');
+    updateBatchHelp();
     dialog.querySelector('.lc-batch-close').onclick = closeDialog;
     dialog.querySelector('.lc-batch-cancel').onclick = closeDialog;
     dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
     dialog.querySelector('.lc-batch-start').onclick = buildAndPrint;
     Array.from(dialog.querySelectorAll('[name="lc-print-mode"]')).forEach(function (radio) { radio.onchange = updateBatchHelp; });
+    dialog.querySelector('textarea').addEventListener('input', function () { validateBatchInput(); });
+    dialog.querySelector('textarea').addEventListener('scroll', syncBatchHighlights);
+    if (window.ResizeObserver) {
+      batchResizeObserver = new ResizeObserver(syncBatchHighlights);
+      batchResizeObserver.observe(dialog.querySelector('textarea'));
+    }
     dialog.querySelector('textarea').focus();
   }
 
   function updateBatchHelp() {
     var mode = dialog.querySelector('[name="lc-print-mode"]:checked').value;
+    try { localStorage.setItem('lc-batch-mode', mode); } catch (e) {}
     var example = dialog.querySelector('.lc-batch-example'), input = dialog.querySelector('.lc-batch-input'), status = dialog.querySelector('.lc-batch-status');
-    if (mode === 'full') { example.textContent = 'Название ; Инвентарный номер ; Серийный номер'; input.placeholder = 'Ноутбук Lenovo; CH00209875; SN-2026-000184'; status.textContent = 'Вставьте 3 столбца из Excel или строки через точку с запятой.'; }
-    else if (mode === 'inventory') { example.textContent = 'Название оборудования ; Инвентарный номер'; input.placeholder = 'АТОЛ 25Ф\tCH00209875\nСканер Zebra\tCH00209876'; status.textContent = 'Вставьте 2 столбца из Excel: название и инвентарник. Можно также вставить один столбец номеров.'; }
-    else { example.textContent = 'Название оборудования ; S/N'; input.placeholder = 'АТОЛ 25Ф\t105703670249\nСканер Zebra\tSNA123456'; status.textContent = 'Вставьте 2 столбца из Excel: название и S/N. Можно также вставить один столбец номеров.'; }
+    status.className = 'lc-batch-status';
+    if (mode === 'inventory') {
+      example.textContent = 'Название ; Инвентарный номер   (3-й столбец S/N можно оставить — он не печатается)';
+      input.placeholder = 'АТОЛ 25Ф\tCH00209875\nСканер Zebra\tCH00209876\tSN-2026-000185';
+      status.textContent = 'Все этикетки — с инвентарником и штрихкодом. Номер берётся из 2-го столбца.';
+    } else if (mode === 'serial') {
+      example.textContent = 'Название ; S/N   или   Название ; Инв ; S/N';
+      input.placeholder = 'АТОЛ 25Ф\t105703670249\nСканер Zebra\tCH00209876\tSN-2026-000185';
+      status.textContent = 'Все этикетки — с серийником и QR. S/N берётся из 3-го столбца, а если столбцов два — из 2-го.';
+    } else {
+      example.textContent = 'Название ; Инвентарный номер ; S/N   или   Название ; номер';
+      input.placeholder = 'Ноутбук Lenovo ThinkPad T14; CH00209875; SN-2026-000184\nМонитор Samsung 24; CH00209876; SN-2026-000185';
+      status.textContent = 'Можно смешивать строки из 2 и 3 столбцов — тип этикетки определяется автоматически.';
+    }
+    status.dataset.help = status.textContent;
+    validateBatchInput();
   }
+
+  /* Подгоняет коды, предупреждает о нечитаемых и отправляет листы на печать. */
+  async function fitAndPrint(batch, rowWord, onCancel, onBefore) {
+    batch.classList.add('lc-measure'); await nextPaint();
+    var warn = [];
+    Array.from(batch.querySelectorAll('.lc-print-sheet')).forEach(function (sheet, idx) {
+      var problem = fitSheetCodes(sheet);
+      if (problem) warn.push((rowWord ? rowWord + (idx + 1) + ': ' : '') + problem);
+    });
+    batch.classList.remove('lc-measure');
+    if (warn.length) {
+      var first = batch.querySelector('.lc-print-sheet');
+      var msg = 'На этикетке ' + (first && first.__size || '') + ' коды могут не считаться сканером:\n\n' + warn.slice(0, 12).join('\n') + (warn.length > 12 ? '\n… и ещё ' + (warn.length - 12) : '') +
+        '\n\nСовет: выберите этикетку крупнее или отключите один из кодов (Штрих / QR).\n\nВсё равно печатать?';
+      if (!window.confirm(msg)) { onCancel('Печать отменена: коды могут не считаться (' + warn.length + ').'); return false; }
+    }
+    if (onBefore) onBefore();
+    document.body.classList.add('lc-batch-printing');
+    var clean = function () { document.body.classList.remove('lc-batch-printing'); if (batch.parentNode) batch.remove(); window.removeEventListener('afterprint', clean); };
+    window.addEventListener('afterprint', clean); window.print();
+    setTimeout(function () { if (!document.body.classList.contains('lc-batch-printing')) return; clean(); }, 30000);
+    return true;
+  }
+
+  /* ── Живое превью: показываем ровно тот лист, который будет напечатан ── */
+  var livePaused = false, liveQueued = false;
+  function currentRow() {
+    var val = function (n) { var f = field(n); return f ? f.value.trim() : ''; };
+    return { title: val('title'), inventory: val('inventory'), serial: val('serial') };
+  }
+
+  function validateCurrentBarcode(focus) {
+    var input = field('inventory'), toggle = document.querySelector('[data-testid="switch-barcode"]');
+    if (!input) return true;
+    var message = toggle && toggle.getAttribute('aria-checked') === 'true' ? window.__lcBarcodeError(input.value) : '';
+    var error = document.getElementById('lc-inventory-error');
+    if (!error) {
+      error = document.createElement('p'); error.id = 'lc-inventory-error'; error.className = 'lc-inventory-error';
+      error.setAttribute('role', 'alert'); input.insertAdjacentElement('afterend', error);
+      var describedBy = input.getAttribute('aria-describedby') || '';
+      input.setAttribute('aria-describedby', (describedBy + ' ' + error.id).trim());
+    }
+    if (error.textContent !== message) error.textContent = message;
+    error.hidden = !message; input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (message && focus) { input.scrollIntoView({ block: 'center' }); input.focus(); }
+    return !message;
+  }
+  window.__lcValidateCurrentBarcode = validateCurrentBarcode;
+  function renderLive() {
+    liveQueued = false;
+    if (livePaused) return;
+    var source = document.getElementById('print-root');
+    validateCurrentBarcode(false);
+    if (!source || !source.querySelector('[data-testid="preview-title"],[data-testid="preview-barcode"],[data-testid="preview-qr"],[data-testid="preview-inventory"],[data-testid="preview-serial"],[data-testid="preview-store"]')) return;
+    var live = source.querySelector(':scope > .lc-live');
+    if (!live) {
+      live = document.createElement('div'); live.className = 'lc-live'; live.setAttribute('aria-hidden', 'false');
+      live.addEventListener('click', onLiveClick);
+      source.appendChild(live);
+    }
+    var sheet = createPrintSheet(source, currentRow(), captureBatchLogo(source), true);
+    var safe = document.createElement('div'); safe.className = 'lc-live-safe';
+    var showSafe = document.querySelector('[data-testid="switch-safezone"]');
+    safe.hidden = !(showSafe && showSafe.getAttribute('aria-checked') === 'true');
+    sheet.appendChild(safe);
+    live.replaceChildren(sheet);
+    var problem = fitSheetCodes(sheet);
+    var note = document.querySelector('.lc-live-note');
+    var stage = document.querySelector('[data-testid="stage-preview"]');
+    /* Стили полотна stage > div не должны растягивать абзац предупреждения. */
+    if (!note && stage) { note = document.createElement('p'); note.className = 'lc-live-note'; note.setAttribute('role', 'status'); stage.appendChild(note); }
+    if (note) { note.hidden = !problem; note.textContent = problem ? '⚠ На этом размере ' + problem + ' — сканер может не прочитать. Выберите этикетку крупнее или отключите Штрих / QR.' : ''; }
+  }
+  function queueLive() { if (!liveQueued) { liveQueued = true; requestAnimationFrame(renderLive); } }
+  window.__lcRefreshLive = queueLive;
+  function onLiveClick(e) {
+    var map = [['.lc-print-sheet-title', 'title'], ['.lc-print-sheet-meta', null], ['.lc-print-sheet-barcode', 'inventory'], ['.lc-print-sheet-qr', 'serial'], ['.lc-print-sheet-footer', 'store']];
+    for (var i = 0; i < map.length; i++) {
+      var hit = e.target.closest(map[i][0]); if (!hit) continue;
+      var name = map[i][1];
+      if (!name) name = /S\/N/.test(hit.textContent) ? 'serial' : 'inventory';
+      var f = field(name);
+      if (f) { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); f.focus({ preventScroll: true }); if (f.select) f.select(); }
+      return;
+    }
+  }
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i].target;
+      if (t.nodeType !== 1) t = t.parentNode;
+      if (t && t.closest && (t.closest('.lc-live') || t.closest('#print-batch-root') || t.closest('.lc-live-note'))) continue;
+      queueLive(); return;
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'src', 'aria-checked', 'data-state'] });
+  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('[data-testid="panel-settings"]')) queueLive(); }, true);
+  window.addEventListener('resize', queueLive);
+
+  /* Кнопка «Печать»: та же надёжная раскладка, что и у списка. */
+  async function printCurrent() {
+    if (!validateCurrentBarcode(true)) return;
+    var source = document.getElementById('print-root');
+    if (!source) { window.print(); return; }
+    var val = function (n) { var f = field(n); return f ? f.value.trim() : ''; };
+    var row = { title: val('title'), inventory: val('inventory'), serial: val('serial') };
+    var old = document.getElementById('print-batch-root'); if (old) old.remove();
+    var batch = document.createElement('div'); batch.id = 'print-batch-root';
+    document.body.appendChild(batch);
+    batch.appendChild(createPrintSheet(source, row, captureBatchLogo(source), true));
+    await waitForBatchImages(batch);
+    await fitAndPrint(batch, '', function () { batch.remove(); });
+  }
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest && event.target.closest('[data-testid="button-print"]');
+    if (!btn) return;
+    event.preventDefault(); event.stopPropagation();
+    printCurrent().catch(function (e) { console.error(e); window.print(); });
+  }, true);
 
   async function buildAndPrint() {
     var textarea = dialog.querySelector('textarea'), status = dialog.querySelector('.lc-batch-status'), button = dialog.querySelector('.lc-batch-start');
     var mode = dialog.querySelector('[name="lc-print-mode"]:checked').value;
-    var parsed = parseRows(textarea.value);
-    if (parsed.errors.length) { status.className = 'lc-batch-status is-error'; status.textContent = 'Проверьте строки: ' + parsed.errors.join(', ') + '. Найдены пустые или неполные данные.'; return; }
+    var parsed = validateBatchInput(parseRows(textarea.value, mode), true);
+    if (parsed.errors.length) return;
     if (!parsed.rows.length) { status.className = 'lc-batch-status is-error'; status.textContent = 'Добавьте хотя бы одну строку с данными.'; return; }
     var title = field('title'), inventory = field('inventory'), serial = field('serial');
     var source = document.getElementById('print-root');
     if (!title || !inventory || !serial || !source) { status.className = 'lc-batch-status is-error'; status.textContent = 'Не удалось найти поля макета. Обновите страницу и попробуйте снова.'; return; }
-    button.disabled = true; textarea.disabled = true; status.className = 'lc-batch-status';
+    button.disabled = true; textarea.disabled = true; status.className = 'lc-batch-status'; livePaused = true;
     var original = { title: title.value, inventory: inventory.value, serial: serial.value };
     var batch = document.createElement('div'); batch.id = 'print-batch-root';
     var batchLogo = captureBatchLogo(source);
@@ -1256,11 +1680,14 @@
         batch.appendChild(createPrintSheet(source, parsed.rows[i], batchLogo));
       }
       setReactValue(title, original.title); setReactValue(inventory, original.inventory); setReactValue(serial, original.serial); await nextPaint();
+      livePaused = false; queueLive();
       await waitForBatchImages(batch);
-      closeDialog(); document.body.classList.add('lc-batch-printing');
-      var clean = function () { document.body.classList.remove('lc-batch-printing'); if (batch.parentNode) batch.remove(); window.removeEventListener('afterprint', clean); };
-      window.addEventListener('afterprint', clean); window.print(); setTimeout(function () { if (!document.body.classList.contains('lc-batch-printing')) return; clean(); }, 30000);
+      if (!(await fitAndPrint(batch, 'строка ', function (msg) {
+        batch.remove(); button.disabled = false; textarea.disabled = false;
+        status.className = 'lc-batch-status is-error'; status.textContent = msg;
+      }, closeDialog))) return;
     } catch (e) {
+      livePaused = false;
       setReactValue(title, original.title); setReactValue(inventory, original.inventory); setReactValue(serial, original.serial);
       batch.remove(); button.disabled = false; textarea.disabled = false; status.className = 'lc-batch-status is-error'; status.textContent = 'Ошибка подготовки: ' + e.message;
     }
